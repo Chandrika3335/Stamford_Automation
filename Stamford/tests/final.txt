@@ -1,0 +1,94 @@
+#########################
+## FW version 00000000
+## SDK version 00000000
+#########################
+
+   #|Timestamp                |Module       |Severity |Event ID |Event
+(Invalid module ID: 0x0)
+0001|000d 00:00:00.003,512,111|LOG_APP      |HIGHEST  |0x0000   |LOG: System Restart. app_hdr_ptr = 0x802782a0, app_log_array = 0x802782c0, size_in_entries = 10000, wr_idx = 0, version = 1
+0002|000d 00:00:00.005,808,442|DMA          |HIGH     |0x001e   |[DMA] DMA channel[0] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0003|000d 00:00:00.005,813,690|DMA          |HIGH     |0x001e   |[DMA] DMA channel[1] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0004|000d 00:00:00.005,818,071|DMA          |HIGH     |0x001e   |[DMA] DMA channel[2] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0005|000d 00:00:00.005,822,428|DMA          |HIGH     |0x001e   |[DMA] DMA channel[3] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0006|000d 00:00:00.005,955,083|DMA          |HIGH     |0x001e   |[DMA] DMA channel[0] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0007|000d 00:00:00.005,959,565|DMA          |HIGH     |0x001e   |[DMA] DMA channel[1] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0008|000d 00:00:00.005,963,946|DMA          |HIGH     |0x001e   |[DMA] DMA channel[2] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0009|000d 00:00:00.005,968,295|DMA          |HIGH     |0x001e   |[DMA] DMA channel[3] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0010|000d 00:00:00.006,130,005|DMA          |HIGH     |0x001e   |[DMA] DMA channel[0] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0011|000d 00:00:00.006,134,486|DMA          |HIGH     |0x001e   |[DMA] DMA channel[1] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0012|000d 00:00:00.006,138,860|DMA          |HIGH     |0x001e   |[DMA] DMA channel[2] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0013|000d 00:00:00.006,143,208|DMA          |HIGH     |0x001e   |[DMA] DMA channel[3] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0014|000d 00:00:00.006,344,961|DMA          |HIGH     |0x001e   |[DMA] DMA channel[0] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0015|000d 00:00:00.006,349,450|DMA          |HIGH     |0x001e   |[DMA] DMA channel[1] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0016|000d 00:00:00.006,353,824|DMA          |HIGH     |0x001e   |[DMA] DMA channel[2] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0017|000d 00:00:00.006,358,205|DMA          |HIGH     |0x001e   |[DMA] DMA channel[3] cfg-buf-len: 4, cfg-thresh: 4, new-thresh: 3
+0018|000d 00:00:00.016,291,139|PSC          |HIGH     |0x00a5   |[RESET] Par[00] PERST pin 17 is interrupt deasserted with value 0 Time 0, par state 0
+0019|000d 00:00:00.016,337,595|PSC          |HIGH     |0x00a5   |[RESET] Par[01] PERST pin 19 is interrupt deasserted with value 0 Time 0, par state 0
+0020|000d 00:00:00.016,372,523|PSC          |HIGH     |0x00a5   |[RESET] Par[02] PERST pin 21 is interrupt deasserted with value 0 Time 0, par state 0
+0021|000d 00:00:00.016,650,728|PSC          |HIGH     |0x00a4   |[HP] Phys Port[03] is triggering SDERR
+0022|000d 00:00:00.023,890,489|PFF          |HIGH     |0x0064   |[HP] InstID 0x80820007 Phys Port[05] is to deassert later
+0023|000d 00:00:00.028,097,398|PFF          |HIGH     |0x0064   |[HP] InstID 0x8083000b Phys Port[07] is to deassert later
+0024|000d 00:00:00.028,124,953|PSC          |HIGHEST  |0x00d0   |[RESET] Par[00] reset unexpected the ptd clean up all done in partition state 1
+0025|000d 00:00:00.028,150,252|PSC          |HIGHEST  |0x00d0   |[RESET] Par[01] reset unexpected the ptd clean up all done in partition state 1
+0026|000d 00:00:00.028,170,827|PSC          |HIGHEST  |0x00d0   |[RESET] Par[02] reset unexpected the ptd clean up all done in partition state 1
+0027|000d 00:00:00.028,182,422|PSC          |HIGHEST  |0x00b3   |[RESET] Par[02] FDM reset 2nd handler is done
+0028|000d 00:00:00.028,212,185|PSC          |HIGHEST  |0x00d0   |[RESET] Par[03] reset unexpected the ptd clean up all done in partition state 1
+0029|000d 00:00:00.028,223,039|PSC          |HIGHEST  |0x00b3   |[RESET] Par[03] FDM reset 2nd handler is done
+0030|000d 00:00:00.028,252,069|PSC          |HIGH     |0x00a5   |[RESET] Par[03] PERST pin 23 is interrupt deasserted with value 0 Time 10, par state 8
+0031|000d 00:00:00.028,253,569|PSC          |HIGHEST  |0x004e   |[PRT] Port[06] unexpect force fdm reset from state 20
+0032|000d 00:00:00.028,254,060|PSC          |HIGHEST  |0x004e   |[PRT] Port[07] unexpect force fdm reset from state 8
+0033|000d 00:00:00.039,399,867|PSC          |HIGHEST  |0x00d0   |[RESET] Par[03] reset unexpected the ptd clean up all done in partition state 9
+0034|000d 00:00:01.158,894,423|FLM          |HIGHEST  |0x000a   |SOCIO_FLM: Rollback check <CFG>     : rollback_occurred = 0 running_id = 0x7 active_id = 0x7
+0035|000d 00:00:01.158,970,084|FLM          |HIGHEST  |0x000b   |SOCIO_FLM: Rollback check <MAIN_FW> : rollback_occurred = 0 running_id = 0x9 active_id = 0x9
+0036|000d 00:00:17.772,684,206|PSC          |HIGH     |0x00a4   |[HP] Phys Port[02] is triggering SDERR
+0037|000d 00:00:17.772,691,445|PSC          |HIGHEST  |0x00d4   |[RESET] Par[02] FDM reset re-entered in partition state 10
+0038|000d 00:00:17.772,816,053|PSC          |HIGHEST  |0x00b3   |[RESET] Par[02] FDM reset 2nd handler is done
+0039|000d 00:00:17.772,902,619|PSC          |HIGH     |0x00a4   |[HP] Phys Port[03] is triggering SDERR
+0040|000d 00:00:17.772,943,811|PCIE_HAL     |HIGH     |0x001f   |[PORT] Port[04] removal is in progress
+0041|000d 00:00:17.773,612,784|PCIE_HAL     |HIGH     |0x001f   |[PORT] Port[05] removal is in progress
+0042|000d 00:00:17.774,191,195|PSC          |HIGHEST  |0x00d4   |[RESET] Par[03] FDM reset re-entered in partition state 10
+0043|000d 00:00:17.774,310,530|PSC          |HIGHEST  |0x00b3   |[RESET] Par[03] FDM reset 2nd handler is done
+0044|000d 00:00:17.774,398,095|PCIE_HAL     |HIGH     |0x001f   |[PORT] Port[06] removal is in progress
+0045|000d 00:00:17.775,050,159|PCIE_HAL     |HIGH     |0x001f   |[PORT] Port[07] removal is in progress
+0046|000d 00:00:17.788,533,914|PSC          |HIGH     |0x00e1   |[LINK] Port[05] cur link up
+0047|000d 00:00:17.788,537,079|PSC          |HIGH     |0x00e2   |[LINK] Port[05] l2r triggered: lt_major:2048, lt_minor:0 - System Time:0x0000000000000000 us
+0048|000d 00:00:17.788,544,076|PSC          |HIGH     |0x00e1   |[LINK] Port[06] cur link up
+0049|000d 00:00:17.788,545,659|PSC          |HIGH     |0x00e2   |[LINK] Port[06] l2r triggered: lt_major:1024, lt_minor:0 - System Time:0x0000000000000000 us
+0050|000d 00:00:17.788,550,715|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[05] Link state reg: 0x00302400; Link state value: 0x00000000
+0051|000d 00:00:17.788,560,353|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[06] Link state reg: 0x00302400; Link state value: 0x00000000
+0052|000d 00:00:17.788,582,203|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[06] Link state reg: 0x00800000; Link state value: 0x00000000
+0053|000d 00:00:17.800,973,994|PSC          |HIGH     |0x00e1   |[LINK] Port[04] cur link up
+0054|000d 00:00:17.800,975,518|PSC          |HIGH     |0x00e2   |[LINK] Port[04] l2r triggered: lt_major:1024, lt_minor:0 - System Time:0x0000000000000000 us
+0055|000d 00:00:17.800,978,267|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[04] Link state reg: 0x20202400; Link state value: 0x00000000
+0056|000d 00:00:17.801,028,839|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[04] Link state reg: 0x00900000; Link state value: 0x00000000
+0057|000d 00:00:17.818,892,415|PSC          |HIGH     |0x00e1   |[LINK] Port[04] cur link up
+0058|000d 00:00:17.818,893,890|PSC          |HIGH     |0x00e2   |[LINK] Port[04] l2r triggered: lt_major:512, lt_minor:0 - System Time:0x0000000000000000 us
+0059|000d 00:00:17.818,897,713|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[04] Link state reg: 0x00103000; Link state value: 0x00000000
+0060|000d 00:00:17.818,959,547|PSC          |HIGH     |0x00e1   |[LINK] Port[05] cur link up
+0061|000d 00:00:17.818,961,005|PSC          |HIGH     |0x00e2   |[LINK] Port[05] l2r triggered: lt_major:2048, lt_minor:0 - System Time:0x0000000000000000 us
+0062|000d 00:00:17.818,964,861|PSC          |HIGH     |0x00e1   |[LINK] Port[06] cur link up
+0063|000d 00:00:17.818,966,302|PSC          |HIGH     |0x00e2   |[LINK] Port[06] l2r triggered: lt_major:512, lt_minor:0 - System Time:0x0000000000000000 us
+0064|000d 00:00:17.818,970,193|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[05] Link state reg: 0x00103000; Link state value: 0x00000000
+0065|000d 00:00:17.818,975,682|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[06] Link state reg: 0x00103000; Link state value: 0x00000000
+0066|000d 00:00:17.832,495,547|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[04] Link state reg: 0x04000000; Link state value: 0x00000000
+0067|000d 00:00:17.832,512,840|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[04] Link state reg: 0x02000002; Link state value: 0x00000003
+0068|000d 00:00:17.842,922,416|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[05] Link state reg: 0x06000002; Link state value: 0x00000003
+0069|000d 00:00:17.843,014,779|PCIE_HAL     |HIGH     |0x0017   |[PORT] Port[06] Link state reg: 0x06000002; Link state value: 0x00000003
+0070|000d 00:17:09.535,330,109|PSC          |HIGH     |0x0072   |[AER] Port[05] UE int status: 0x00140000
+0071|000d 00:20:43.870,709,583|PSC          |HIGH     |0x0072   |[AER] Port[06] UE int status: 0x00140000
+0072|000d 00:21:01.379,885,435|PSC          |HIGH     |0x0072   |[AER] Port[06] UE int status: 0x00040000
+0073|000d 00:21:16.283,570,726|PSC          |HIGH     |0x0072   |[AER] Port[06] UE int status: 0x00040000
+0074|000d 00:23:38.053,641,014|SWITCHTEC    |HIGHEST  |0x001c   |SWITCHTEC: TLB Refill Exception=0x0
+0075|000d 00:23:38.339,036,310|SWITCHTEC    |HIGHEST  |0x002b   |SWITCHTEC: Partition Map:  Version - [B2034], CRC - [0xFAC2B2DF]
+0076|000d 00:23:38.339,036,801|SWITCHTEC    |HIGHEST  |0x002a   |SWITCHTEC: Bootloader 2:   Version - [B2034], CRC - [0xD88412E0]
+0077|000d 00:23:38.339,037,135|SWITCHTEC    |HIGHEST  |0x0029   |SWITCHTEC: Configuration:  Version - [B2034], CRC - [0x48C5833E]
+0078|000d 00:23:38.339,037,468|SWITCHTEC    |HIGHEST  |0x0028   |SWITCHTEC: Main Firmware:  Version - [B2034], CRC - [0x3C7A7A79]
+0079|000d 00:23:38.339,044,915|SWITCHTEC    |HIGH     |0x0021   |SWITCHTEC: Target entering fatal error handling: reset option=1, reset_time_l=0x3c14dc0, reset_time_h=0x0
+0080|000d 00:23:57.644,256,015|SWITCHTEC    |HIGHEST  |0x0024   |SWITCHTEC: CMD CLI to reset target
+(Invalid module ID: 0xfff)
+(Invalid module ID: 0xfff)
+(Invalid module ID: 0xfff)
+(Invalid module ID: 0xfff)
+(Invalid module ID: 0xfff)
+(Invalid module ID: 0xfff)
+(Invalid module ID: 0xfff)

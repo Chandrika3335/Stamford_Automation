@@ -1,0 +1,333 @@
+testcases:
+   common:
+      SID_SYSTEM_RESTART: True
+      SID_SYSTEM_SAVE_CONFIG: True
+   SYSTEM_COMMON:
+    restart_device:
+      SID_SYSTEM_RESTART: True
+    save_config:
+      SID_SYSTEM_SAVE_CONFIG: True
+    delete_startup:
+      del_startup-config: True
+   PORT_COMMON:
+    clear_statistics:
+      SID_INTF_CLEAR: True
+    port_link_down:
+      SID_INTF_ENABLED: False
+    port_link_up:
+      SID_INTF_ENABLED: True
+    port_link_speed:
+      SID_INTF_SPEED: "4([-3,100])"
+    config_speed:
+      SID_INTF_CONF_SPEED: "1.000" 
+    port_link_duplex_full:
+      SID_INTF_DUPLEX: 0
+    port_link_duplex_half:
+      SID_INTF_DUPLEX: 0
+    port_flow_control:
+      SID_INTF_PAUSE_DIR: 1
+    get_port_admin_state:
+      SID_INTF_OPER_STATUS: 1
+    get_port_counters:
+      SID_INTF_PORT_STATI: 0
+    get_queue_counters:
+      SID_INTF_TRAFFIC_CLASS: 0
+    port_mtu:
+      SID_INTF_MAX_FRAME_LEN: 10240
+    frame_preemption:
+      SID_FP_STATUS_TABLE:
+        SID_FP_PRIO_0: 0
+        SID_FP_PRIO_1: 0
+        SID_FP_PRIO_2: 0
+        SID_FP_PRIO_3: 0
+        SID_FP_PRIO_4: 0
+        SID_FP_PRIO_5: 0
+        SID_FP_PRIO_6: 0
+        SID_FP_PRIO_7: 0
+
+   VLAN_COMMON:
+    vlan_creation:
+      SID_BBC_FDB_VRE:
+        SID_BBC_FDB_VRE_DB_ID: 0
+        SID_BBC_FDB_VRE_VIDS: "200"
+        SID_BBC_FDB_VRE_PMAP:
+            - SID_BBC_FDB_VRE_PMAP_PREF: DutPorts_1[0]
+              SID_BBC_FDB_VRE_PMAP_SVRE:
+                  SID_BBC_FDB_VRE_PMAP_SVRE_VTX: 0
+    vlan_creation_on_multiple_ports:
+      SID_BBC_FDB_VRE:
+        SID_BBC_FDB_VRE_DB_ID: 0
+        SID_BBC_FDB_VRE_VIDS: "200"
+        SID_BBC_FDB_VRE_PMAP:
+            - SID_BBC_FDB_VRE_PMAP_PREF: DutPorts_1[0]
+              SID_BBC_FDB_VRE_PMAP_SVRE:
+                  SID_BBC_FDB_VRE_PMAP_SVRE_VTX: "tagged"
+            - SID_BBC_FDB_VRE_PMAP_PREF: DutPorts_1[1]
+              SID_BBC_FDB_VRE_PMAP_SVRE:
+                  SID_BBC_FDB_VRE_PMAP_SVRE_VTX: "tagged"
+    pvid_config:
+      SID_PORT_PVID: 500
+    port_type:
+      SID_PORT_TYPE: "ieee802-dot1q-bridge:c-vlan-bridge-port"
+    port_c_type:
+      SID_PORT_TYPE: "ieee802-dot1q-bridge:c-vlan-bridge-port"
+    port_s_type:
+      SID_PORT_TYPE: 7012
+    port_unaware_type:
+      SID_PORT_TYPE: 7008
+    vlan_transmitted:
+      SID_BBC_FDB_VRE_PMAP_SVRE_VTX: "untagged"
+    port_frame_type:
+      SID_PORT_FRAME_TYPE: "admit-all-frames" 
+    ingress_filter:
+      SID_PORT_IN_FILTER: False
+
+   MAC_COMMON:
+    static_mac_creation:
+      SID_BBC_FDB_FE:
+        SID_BBC_FDB_FE_DB_ID: 0
+        SID_BBC_FDB_FE_VIDS: "1"
+        SID_BBC_FDB_FE_ADDR: "00-00-00-00-00-53"
+        SID_BBC_FDB_FE_TYPE: "static"
+        SID_BBC_FDB_FE_PMAP:
+            SID_BBC_FDB_FE_PMAP_PREF: DutPorts_1[0]
+    static_mac_creation_multiple_ports:
+      SID_BBC_FDB_FE:
+        SID_BBC_FDB_FE_DB_ID: 0
+        SID_BBC_FDB_FE_VIDS: "1"
+        SID_BBC_FDB_FE_ADDR: "00-00-00-00-00-53"
+        SID_BBC_FDB_FE_TYPE: "static"
+        SID_BBC_FDB_FE_PMAP:
+          - SID_BBC_FDB_FE_PMAP_PREF: DutPorts_1[0]
+          - SID_BBC_FDB_FE_PMAP_PREF: DutPorts_1[1]
+    static_mac_without_egress_ports:
+      SID_BBC_FDB_FE:
+        SID_BBC_FDB_FE_DB_ID: 0
+        SID_BBC_FDB_FE_VIDS: "1"
+        SID_BBC_FDB_FE_ADDR: "00-00-00-00-00-53"
+        SID_BBC_FDB_FE_TYPE: "static"
+   MIRROR_COMMON:
+    create_mirroring:
+     SID_INTF_MIRROR_CONFIG:
+      SID_INTF_MIRROR_ROLE: 1
+      SID_INTF_MR_MONITOR_FWRD: 1
+      SID_INTF_MR_MIRRORED_INGRESS: 0
+      SID_INTF_MR_MIRRORED_EGRESS: 1
+   QOS_COMMON:
+    ingress_queue_mapping:
+      SID_DECODING_MAP:
+        SID_DCM_PCP: "8P0D"
+        SID_DCM_PRIORITY_MAP:
+          - SID_DCM_PM_PRIORITY_CODE_POINT: 0
+            SID_DCM_PM_PRIORITY: 0
+            SID_DCM_PM_DROP_ELIGIBLE: false
+          - SID_DCM_PM_PRIORITY_CODE_POINT: 1
+            SID_DCM_PM_PRIORITY: 1
+            SID_DCM_PM_DROP_ELIGIBLE: false
+          - SID_DCM_PM_PRIORITY_CODE_POINT: 2
+            SID_DCM_PM_PRIORITY: 2
+            SID_DCM_PM_DROP_ELIGIBLE: false
+          - SID_DCM_PM_PRIORITY_CODE_POINT: 3
+            SID_DCM_PM_PRIORITY: 3
+            SID_DCM_PM_DROP_ELIGIBLE: false
+          - SID_DCM_PM_PRIORITY_CODE_POINT: 4
+            SID_DCM_PM_PRIORITY: 4
+            SID_DCM_PM_DROP_ELIGIBLE: false
+          - SID_DCM_PM_PRIORITY_CODE_POINT: 5
+            SID_DCM_PM_PRIORITY: 5
+            SID_DCM_PM_DROP_ELIGIBLE: false
+          - SID_DCM_PM_PRIORITY_CODE_POINT: 6
+            SID_DCM_PM_PRIORITY: 6
+            SID_DCM_PM_DROP_ELIGIBLE: false
+          - SID_DCM_PM_PRIORITY_CODE_POINT: 7
+            SID_DCM_PM_PRIORITY: 7
+            SID_DCM_PM_DROP_ELIGIBLE: false
+    egress_queue_mapping:
+      SID_ENCODING_MAP:
+        SID_ECM_PCP: "8P0D"
+        SID_ECM_PRIORITY_MAP:
+          - SID_ECM_PM_PRIORITY: 0
+            SID_ECM_PM_DEI: false
+            SID_ECM_PM_PRIORITY_CODE_POINT: 0
+          - SID_ECM_PM_PRIORITY: 0
+            SID_ECM_PM_DEI: true
+            SID_ECM_PM_PRIORITY_CODE_POINT: 0
+          - SID_ECM_PM_PRIORITY: 1
+            SID_ECM_PM_DEI: false
+            SID_ECM_PM_PRIORITY_CODE_POINT: 1
+          - SID_ECM_PM_PRIORITY: 1
+            SID_ECM_PM_DEI: true
+            SID_ECM_PM_PRIORITY_CODE_POINT: 1
+          - SID_ECM_PM_PRIORITY: 2
+            SID_ECM_PM_DEI: false
+            SID_ECM_PM_PRIORITY_CODE_POINT: 2
+          - SID_ECM_PM_PRIORITY: 2
+            SID_ECM_PM_DEI: true
+            SID_ECM_PM_PRIORITY_CODE_POINT: 2
+          - SID_ECM_PM_PRIORITY: 3
+            SID_ECM_PM_DEI: false
+            SID_ECM_PM_PRIORITY_CODE_POINT: 3
+          - SID_ECM_PM_PRIORITY: 3
+            SID_ECM_PM_DEI: true
+            SID_ECM_PM_PRIORITY_CODE_POINT: 3
+          - SID_ECM_PM_PRIORITY: 4
+            SID_ECM_PM_DEI: false
+            SID_ECM_PM_PRIORITY_CODE_POINT: 4
+          - SID_ECM_PM_PRIORITY: 4
+            SID_ECM_PM_DEI: true
+            SID_ECM_PM_PRIORITY_CODE_POINT: 4
+          - SID_ECM_PM_PRIORITY: 5
+            SID_ECM_PM_DEI: false
+            SID_ECM_PM_PRIORITY_CODE_POINT: 5
+          - SID_ECM_PM_PRIORITY: 5
+            SID_ECM_PM_DEI: true
+            SID_ECM_PM_PRIORITY_CODE_POINT: 5
+          - SID_ECM_PM_PRIORITY: 6
+            SID_ECM_PM_DEI: false
+            SID_ECM_PM_PRIORITY_CODE_POINT: 6
+          - SID_ECM_PM_PRIORITY: 6
+            SID_ECM_PM_DEI: true
+            SID_ECM_PM_PRIORITY_CODE_POINT: 6
+          - SID_ECM_PM_PRIORITY: 7
+            SID_ECM_PM_DEI: false
+            SID_ECM_PM_PRIORITY_CODE_POINT: 7
+          - SID_ECM_PM_PRIORITY: 7
+            SID_ECM_PM_DEI: true
+            SID_ECM_PM_PRIORITY_CODE_POINT: 7
+    default_priority:
+      SID_DEFAULT_PRIORITY: 0
+    use_dei:
+      SID_USE_DEI: 0
+    get_ingress_queue_mapping:
+      SID_ENCODING_MAP: 0
+    get_egress_queue_mapping:
+      SID_DECODING_MAP: 0
+
+   TAS_COMMON:
+    sdu_table_creation:
+      SID_INTF_GATE_QUEUE_MAX_SDU_TABLE:
+        - SID_INTF_GATE_QUEUE_TRAFFIC_CLASS: 0
+          SID_INTF_GATE_QUEUE_MAX_SDU: 750
+        - SID_INTF_GATE_QUEUE_TRAFFIC_CLASS: 1
+          SID_INTF_GATE_QUEUE_MAX_SDU: 750
+        - SID_INTF_GATE_QUEUE_TRAFFIC_CLASS: 2
+          SID_INTF_GATE_QUEUE_MAX_SDU: 750
+        - SID_INTF_GATE_QUEUE_TRAFFIC_CLASS: 3
+          SID_INTF_GATE_QUEUE_MAX_SDU: 750
+        - SID_INTF_GATE_QUEUE_TRAFFIC_CLASS: 4
+          SID_INTF_GATE_QUEUE_MAX_SDU: 750
+        - SID_INTF_GATE_QUEUE_TRAFFIC_CLASS: 5
+          SID_INTF_GATE_QUEUE_MAX_SDU: 750
+        - SID_INTF_GATE_QUEUE_TRAFFIC_CLASS: 6
+          SID_INTF_GATE_QUEUE_MAX_SDU: 750
+        - SID_INTF_GATE_QUEUE_TRAFFIC_CLASS: 7
+          SID_INTF_GATE_QUEUE_MAX_SDU: 750
+    gate_enable_state:
+      SID_INTF_GATE_ENABLED: true
+    gate_control_list:
+      SID_INTF_GATE_ADMIN_CTRL_LIST:
+        SID_INTF_GATE_ADMIN_CTRL_LIST_ENTRY:
+          - SID_INTF_GATE_ADMIN_CTRL_LIST_INDEX: 0
+            SID_INTF_GATE_ADMIN_CTRL_LIST_NAME: "ieee802-dot1q-sched:set-gate-states"
+            SID_INTF_GATE_ADMIN_CTRL_LIST_INTERVAL: 100000
+            SID_INTF_GATE_ADMIN_CTRL_LIST_STATE: 1
+          - SID_INTF_GATE_ADMIN_CTRL_LIST_INDEX: 1
+            SID_INTF_GATE_ADMIN_CTRL_LIST_NAME: "ieee802-dot1q-sched:set-gate-states"
+            SID_INTF_GATE_ADMIN_CTRL_LIST_INTERVAL: 900000
+            SID_INTF_GATE_ADMIN_CTRL_LIST_STATE: 254
+    admin_cycle_time:
+      SID_INTF_GATE_ADMIN_CYCLE_TIME:
+        SID_INTF_GATE_ADMIN_CYCLE_TIME_NUM: 1
+        SID_INTF_GATE_ADMIN_CYCLE_TIME_DENOM: 1000
+    admin_base_time:
+      SID_INTF_GATE_ADMIN_BASE_TIME:
+        SID_INTF_GATE_ADMIN_BASE_TIME_SEC: "0"
+        SID_INTF_GATE_ADMIN_BASE_TIME_NANO: 0
+    admin_cycle_time_extension:
+      SID_INTF_GATE_ADMIN_CYCLE_TIME_EXT: 256
+    config_change:
+      SID_INTF_GATE_CONFIG_CHANGE: true
+   PTP_COMMON:
+    command_validation:
+      SID_PTP_INSTANCE:
+        SID_PTP_INSTANCE_INDEX: 0
+        SID_PTP_INSTANCE_DEFAULT_DS:
+            SID_PTP_INSTANCE_DEFAULT_DS_DOMAIN_NUMBER: 0
+            SID_PTP_INSTANCE_DEFAULT_DS_EXTERNAL_PORT_CONFIG_ENABLE: true
+            SID_PTP_INSTANCE_DEFAULT_DS_INSTANCE_ENABLE: true
+            SID_PTP_INSTANCE_DEFAULT_DS_PRIORITY1: 246
+            SID_PTP_INSTANCE_DEFAULT_DS_PRIORITY2: 248
+            SID_PTP_INSTANCE_DEFAULT_DS_MAX_STEPS_REMOVED: 255
+            SID_PTP_INSTANCE_DEFAULT_DS_INSTANCE_TYPE: "relay"
+        SID_PTP_INSTANCE_PORTS:
+            SID_PTP_INSTANCE_PORT:
+              SID_PTP_INSTANCE_PORT_PORT_INDEX: 1
+              SID_PTP_INSTANCE_PORT_PORT_DS:
+                   SID_PTP_INSTANCE_PORT_PORT_DS_PORT_ENABLE: true
+                   SID_PTP_INSTANCE_PORT_PORT_DS_MEAN_LINK_DELAY_THRESH: '52428800'
+                   SID_PTP_INSTANCE_PORT_PORT_DS_LOG_SYNC_INTERVAL: -3
+                   SID_PTP_INSTANCE_PORT_PORT_DS_SYNC_RECEIPT_TIMEOUT: 3
+                   SID_PTP_INSTANCE_PORT_PORT_DS_LOG_MIN_PDELAY_REQ_INTERVAL: 0
+              SID_PTP_INSTANCE_PORT_TIMESTAMP_CORRECTION:
+                   SID_PTP_INSTANCE_PORT_TIMESTAMP_CORRECTION_EGRESS_LATENCY: '0'
+                   SID_PTP_INSTANCE_PORT_TIMESTAMP_CORRECTION_INGRESS_LATENCY: '0'
+              SID_PTP_INSTANCE_PORT_EXTERNAL_PORT_CONFIG:
+                   SID_PTP_INSTANCE_PORT_EXTERNAL_PORT_CONFIG_DESIRED_STATE: 'disabled'
+        SID_PTP_INSTANCE_AUTO:
+          SID_PTP_INSTANCE_AUTO_PROFILE: "bridge"
+        SID_PTP_INSTANCE_SERVOS:
+          SID_PTP_INSTANCE_SERVO:
+            - SID_PTP_INSTANCE_SERVO_SERVO_INDEX: 0
+              SID_PTP_INSTANCE_SERVO_SERVO_TYPE: "pi"
+              SID_PTP_INSTANCE_SERVO_LTC_INDEX: 0
+    ltc_config:
+      SID_PTP_LTCS:
+        SID_PTP_LTC:
+          - SID_PTP_LTC_LTC_INDEX: 0
+            SID_PTP_LTC_PINS:
+              SID_PTP_LTC_PIN:
+                - SID_PTP_LTC_PIN_INDEX: 0
+                  SID_PTP_LTC_PIN_FUNCTION: "disable"
+    max-steps-removed:
+       SID_PTP_INSTANCE_DEFAULT_DS_MAX_STEPS_REMOVED: 10
+    priority1:
+       SID_PTP_INSTANCE_DEFAULT_DS_PRIORITY1: 20
+    priority2:
+       SID_PTP_INSTANCE_DEFAULT_DS_PRIORITY2: 20
+    external_port_config:
+       SID_PTP_INSTANCE_DEFAULT_DS_EXTERNAL_PORT_CONFIG_ENABLE: true
+    instance_enable:
+       SID_PTP_INSTANCE_DEFAULT_DS_INSTANCE_ENABLE: true
+    domain_number:
+       SID_PTP_INSTANCE_DEFAULT_DS_DOMAIN_NUMBER: 1
+    ptp_enable_on_port:
+      SID_PTP_INSTANCE_PORT_PORT_DS_PORT_ENABLE: true
+    delay_threshold:
+      SID_PTP_INSTANCE_PORT_PORT_DS_MEAN_LINK_DELAY_THRESH: '52428800'
+    sync_interval:
+      SID_PTP_INSTANCE_PORT_PORT_DS_LOG_SYNC_INTERVAL: -3
+    sync_receipt_timeout:
+      SID_PTP_INSTANCE_PORT_PORT_DS_SYNC_RECEIPT_TIMEOUT: 3
+    delay_red_interval:
+      SID_PTP_INSTANCE_PORT_PORT_DS_LOG_MIN_PDELAY_REQ_INTERVAL: 0
+    egress_latency:
+      SID_PTP_INSTANCE_PORT_TIMESTAMP_CORRECTION_EGRESS_LATENCY: '0'
+    ingress_latency:
+      SID_PTP_INSTANCE_PORT_TIMESTAMP_CORRECTION_INGRESS_LATENCY: '0'
+    desired_state:
+      SID_PTP_INSTANCE_PORT_EXTERNAL_PORT_CONFIG_DESIRED_STATE: 'master'
+    auto_profile:
+      SID_PTP_INSTANCE_AUTO_PROFILE: "bridge"
+    l2_mac_address:
+      SID_PTP_INSTANCE_L2_MAC_ADDRESS: "12-34-56-78-90-12"
+    l2_mac_address_enable:
+      SID_PTP_INSTANCE_L2_MAC_ADDRESS_ENA: true
+    ptp_l2_vlan:
+      SID_PTP_INSTANCE_L2_VLAN: 1
+    ptp_l2_vlan_enable:
+      SID_PTP_INSTANCE_L2_VLAN_ENA': true
+   CBS_COMMON:
+     enable_cbs:
+       SID_INTF_TCS_TYPE: 1
+     idle_scope_config:
+       SID_INTF_TCS_CB_IDLE: 100

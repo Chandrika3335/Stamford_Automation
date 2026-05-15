@@ -1,0 +1,24 @@
+project_name: lmstax
+test_exec_method: mup1cc
+sids_path: /home/avnu/sw-lmstax-labs/docs/sids.xml
+mup1ct_path: /home/avnu/sw-lmstax-labs/support/scripts/
+sw_path: /home/sw_automation/lmstax/sw-lmstax-labs/
+fgtype: '0'
+pc_ip: 10.61.58.190
+pc_uname: tacacs
+pc_pwd: tacacs123
+Num_Duts: '1'
+exb_design_name: lan9668
+dutaddress: 10.61.56.207:4002
+DutPorts:
+- 1
+- 2
+- 3
+- 4
+dutaddress_1: 10.61.56.207:4002
+DutPorts_1:
+- 1
+- 2
+- 3
+- 4
+DutPorts_BB_1: []

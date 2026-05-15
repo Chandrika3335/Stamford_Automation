@@ -1,0 +1,69 @@
+Please follow below steps
+
+Prerequisites
+==============
+
+1) Close sw-lmstax-labs repo
+git clone https://bitbucket.microchip.com/scm/unge/sw-lmstax-labs.git
+
+Note: For new PC's, lmstax environment setup need to be done.
+
+2) Clone the automation Repo
+    git clone <repo> <branch|tag>
+    git clone https://bitbucket.microchip.com/scm/unge/sqa-sw-test.git -b lmstax
+
+3) Install required python packages.
+    cd sqa-sw-test/lmstax/common
+    python3.7 install_modules.py
+
+Note: This step is needed only if it is new PC
+
+Steps to write/execute Test cases:
+=================================
+
+1) Provide the Test setup details.
+    cd sqa-sw-test/lmstax/common
+    python3.7 check_setup.py
+
+    Above step will create hw_cfg.yaml file under lmstax folder.
+   
+2) Validate the setup
+    python3.7 setup_validation.py
+    
+Note: Above step will validate the provided setup, this step is not mandatory. 
+
+3) Write the testcase inputs in testcase_input.yaml
+   Refer examples written in testcase_input.yaml
+   Use below procedure to provide existing configuration in yaml to use as reference
+    - get_out_to_yaml_format_dummy_function    
+
+4) Write test cases in <file-name>.py files.
+   cd sqa-sw-test/lmstax/tests/
+   vim <file-name>.py
+
+Note:   
+   A) To switch from Device-1 to Device-2 to use dut_sel(2) and vice versa
+   B) For configuration on ports use variables from hw_cfg.yaml file
+      Example: DutPorts_1[0] and DutPorts_BB_1[0]
+   C) Spirent usage is same as direct mode
+      Example: stc_call(f"SMB::SmbCreate smb_1 1")
+               stc_call("SMB::smb_1 SmbClearCounters")
+
+5) Execute the tests using pytest
+   Examples 
+   pytest -sv vlan.py
+   pytest -sv vlan.py::Test_VLAN
+   pytest -sv vlan.py --allure-features="basic-traffic-test"
+
+6) A. Allure link will come on console after test execution, open the link from web.
+      Example: http://blr-vit-simlog.microchip.com/nightsim/softlogs/Reports/3880939941081070396/allure-report/
+   
+   B. To get the report in mail, use "--mailto" option like below example.
+      pytest -sv vlan.py --mailto "your microchip mail address"
+
+   C. All reports will be available in servers for future reference
+
+Known Issues:
+
+1) Spirent Test Center Version 4.71 linux installation is available with 32 bit only. So, Python-32 bit need to be installed (or) python 32-bit venv need to be created.
+2) Test setup requirement per Module/Test case need to handle in test cases only, Please use pytest.skip if setup requirement not satisfied.

@@ -1,0 +1,53 @@
+Please follow below steps
+
+Prerequisites
+==============
+
+Note: For new PC's, lmstax environment setup need to be done.
+
+1) Clone the automation Repo
+    git clone <repo> <branch|tag>
+    git clone https://bitbucket.microchip.com/scm/unge/sqa-sw-test.git -b common_framework
+
+2) Install required python packages.
+    cd sqa-sw-test/common
+    python3 install_modules.py
+
+Note: This step is needed only if it is new PC
+
+Steps to write/execute Test cases:
+=================================
+
+1) Provide the Test setup details in below file.
+    sqa-sw-test/Stamford/setup.yaml
+
+2) Validate the setup using below
+    python3 setup_validation.py
+
+    As of now, setup_validation.py is EMPTY.
+
+3) Execute the tests using pytest
+   Examples
+   pytest -sv vlan.py
+   pytest -sv vlan.py::Test_VLAN
+   pytest -sv vlan.py --allure-features="basic-traffic-test"
+
+4)  A. Allure link will come on console after test execution, open the link from web.
+      Example: http://blr-vit-simlog.microchip.com/nightsim/softlogs/Reports/3880939941081070396/allure-report/
+
+   B. To get the report in mail, use "--mailto" option like below example.
+      pytest -sv vlan.py --mailto "your microchip mail address"
+
+   C. All reports will be available in servers for future reference
+
+
+KNOWN ISSUES
+============
+1) MINOR: Spirent Test Center Version 4.71 linux installation is available with 32 bit only. So, Python-32 bit need to be installed (or) python 32-bit venv need to be created.
+2) MINOR: Test setup requirement per Module/Test case need to handle in test cases only, Please use pytest.skip if setup requirement not satisfied.
+
+PENDING ITEMS
+=============
+1) MAJOR: Execution from Windows.
+2) MAJOR: Execution from common server.
+3) BUGS and few more requirements.
