@@ -16,7 +16,7 @@ class Test_FW_INFO_UART:
         3.fw-info command should return the currently flashed firmware details
         '''
         interface = com_port
-        expected_version = "05.00.20.33"
+        expected_version = "05.00.20.35"
         output = velocity_cli_run("fw-info", interface, "Execute fw-info Switchtec CLI command")
         verify_fw_info_active_versions(output, expected_version)
 
