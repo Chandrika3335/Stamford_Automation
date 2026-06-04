@@ -327,6 +327,7 @@ import os
 import sys
 import time
 import pytest
+import allure
 import builtins
 from pathlib import Path
 
@@ -334,6 +335,10 @@ from common.logger import *
 from common.logger import get_logger
 from common.serial_connection import *
 from common.report import *
+import logging
+
+logging.getLogger("paramiko").setLevel(logging.WARNING)
+logging.getLogger("paramiko.transport").setLevel(logging.WARNING)
 
 
 @pytest.fixture(autouse=True)
@@ -358,7 +363,9 @@ def pytest_addoption(parser):
 # Mail / setup path
 # --------------------------------------------------
 mailids: str = None
-setup_path: str = os.path.abspath(os.getcwd()) + "/../setup.yaml"
+#setup_path: str = os.path.abspath(os.getcwd()) + "/../setup.yaml"
+
+setup_path: str = str(Path(__file__).resolve().parents[1] / "setup.yaml")
 
 
 #def pytest_configure(config):
@@ -394,9 +401,17 @@ def pytest_configure(config):
 # --------------------------------------------------
 # Generate report and send email
 # --------------------------------------------------
+#def pytest_sessionfinish(session, exitstatus):
+#    '''calling report'''
+#    session.config.allure_report_url = teardown_package(setup_path, mailids)
+
+
 def pytest_sessionfinish(session, exitstatus):
-    '''calling report'''
-    session.config.allure_report_url = teardown_package(setup_path, mailids)
+    if os.path.exists(setup_path):
+        session.config.allure_report_url = teardown_package(setup_path, mailids)
+    else:
+        print(f"setup.yaml not found at {setup_path}. Skipping report generation.")
+        session.config.allure_report_url = None
 
 
 # --------------------------------------------------
@@ -442,32 +457,77 @@ def failure_tracking_fixture(request):
 # --------------------------------------------------
 @pytest.fixture(scope="function", autouse=True)
 def console_log(request):
-    # This is for test case name print in logs
     log_dir = Path("logs")
-    print(log_dir)
     log_dir.mkdir(exist_ok=True)
-
-    test_name = request.node.nodeid.replace("/", "_").replace("::", "_")
-    print(request.node.originalname or request.node.name)
 
     test_name = f"{request.node.cls.__name__}-{request.node.name}" if request.node.cls else request.node.name
     log_file = log_dir / f"{test_name}.log"
 
     logger = msg(log_file)
-    builtins.msg = get_logger()
-
     logger.info("############################")
     logger.info(request.node.name)
 
     yield logger
 
     logger.info("############################")
+
+    try:
+        for handler in logger.handlers:
+            handler.flush()
+    except Exception:
+        pass
+
+    try:
+        with open(log_file, "r", errors="ignore") as f:
+            content = f.read()
+
+        allure.attach(
+            content if content else "(log file is empty)",
+            name=f"{test_name}_full_log",
+            attachment_type=allure.attachment_type.TEXT
+        )
+    except Exception as e:
+        try:
+            allure.attach(
+                f"Failed to attach log file: {e}",
+                name=f"{test_name}_log_attach_error",
+                attachment_type=allure.attachment_type.TEXT
+            )
+        except Exception:
+            pass
+
     logger.close()
 
 
 
-
-
+#@pytest.fixture(autouse=True)
+#def capture_full_test_output(capfd, request):
+#    """
+#    Automatically captures stdout/stderr for every test case
+#    and writes it into logger + Allure.
+#    """
+#    yield
+#
+#    out, err = capfd.readouterr()
+#    logger = logging.getLogger(__name__)
+#
+#    if out:
+#        logger.info("Captured stdout for %s:\n%s", request.node.name, out)
+#
+#        allure.attach(
+#            out,
+#            name=f"{request.node.name} - stdout",
+#            attachment_type=allure.attachment_type.TEXT
+#        )
+#
+#    if err:
+#        logger.error("Captured stderr for %s:\n%s", request.node.name, err)
+#
+#        allure.attach(
+#            err,
+#            name=f"{request.node.name} - stderr",
+#            attachment_type=allure.attachment_type.TEXT
+#        )
 
 
 

@@ -18,6 +18,7 @@ from common.logger import get_logger
 from common.serial_connection import SerialConnection
 from Stamford.common_utils.testbed_config import *
 from Stamford.common_utils.verify_utils import verify_no_fw_assert_in_console
+from Stamford.common_utils.remote_utils import remote_run
 
 
 _uart_capture = {
@@ -63,6 +64,14 @@ def velocity_cli_run(command, interface, teststep):
     cmd = "echo " + pc_pwd + " | sudo -S velocitypci " + command + " " + str(interface)
     return LINUX_CMD.run(cmd, teststep)
 
+
+#def velocity_cli_run(command, interface, teststep):
+#    cmd = "echo " + pc_pwd + " | sudo -S velocitypci " + command + " " + str(interface)
+
+#    if "execution_mode" in globals() and execution_mode == "remote":
+#        return remote_run(cmd, teststep)
+
+#    return LINUX_CMD.run(cmd, teststep)
 
 
 
